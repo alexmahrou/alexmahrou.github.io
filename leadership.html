@@ -1,195 +1,46 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Alex Mahrou — Leadership Manifesto</title>
+<title>Leadership</title>
 <meta name="viewport" content="width=device-width,initial-scale=1.0" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 
 <style>
-:root {
-  --clr-bg: #f9fafb;
-  --clr-surface: #ffffff;
-  --clr-text: #1f2937;
-  --clr-muted: #475569;
-  --clr-accent: #2563eb;
-  --clr-accent-2: #0ea5e9;
-  --radius: 0.75rem;
-  --shadow: 0 4px 18px rgba(0,0,0,.06);
-  --transition: 180ms cubic-bezier(.4,0,.2,1);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: var(--clr-bg);
-  color: var(--clr-text);
-  line-height: 1.65;
-  padding: 2rem clamp(1rem,4vw,3rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-}
-
-header {
-  text-align: center;
-}
-
-h1 {
-  font-size: clamp(1.9rem, 2.5vw + 1rem, 2.8rem);
-  font-weight: 700;
-}
-
-h2 {
-  font-size: 1.4rem;
-  color: var(--clr-accent);
-  margin-bottom: .8rem;
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-}
-
-h2 span.icon {
-  font-size: 1.3em;
-}
-
-p.lead {
-  font-weight: 600;
-  margin-top: .4rem;
-  color: var(--clr-muted);
-}
-
-section {
-  background: var(--clr-surface);
-  padding: 1.8rem 2rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  animation: fadeIn var(--transition) both;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-  to {
-    opacity: 1;
-    translate: 0;
-  }
-}
-
-ul {
-  display: flex;
-  flex-direction: column;
-  gap: .9rem;
-  padding-left: 1.2rem;
-}
-
-li strong {
-  font-weight: 600;
-  color: var(--clr-text);
-}
-
-p + p {
-  margin-top: .8rem;
-}
-
-footer {
-  text-align: center;
-  font-style: italic;
-  color: #64748b;
-  margin-top: .5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --clr-bg: #0e1117;
-    --clr-surface: #161b22;
-    --clr-text: #e2e8f0;
-    --clr-muted: #cbd5e1;
-    --shadow: none;
-  }
-
-  h2 {
-    color: var(--clr-accent-2);
-  }
-}
+:root{color-scheme:light;--ink:#172b32;--muted:#51656b;--accent:#14675e;--paper:#f5f4ee;--line:#d7ded8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.7}main{max-width:1120px;margin:auto;padding:72px 36px 32px}header{max-width:850px;padding-bottom:52px}.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(3.5rem,8vw,6.5rem);letter-spacing:-.065em;line-height:1.05;margin:20px 0 24px;font-weight:600}header .lead{font-size:clamp(1.25rem,2.5vw,1.7rem);line-height:1.5;max-width:710px}p{margin:0 0 16px}.intro{color:var(--muted);max-width:670px}.pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:56px}.pillar{padding:28px 24px 28px 0}.pillar+.pillar{padding-left:28px;border-left:1px solid var(--line)}.number{font-size:.75rem;color:var(--accent);font-weight:700;letter-spacing:.1em}h2{font-size:1.55rem;letter-spacing:-.035em;line-height:1.25;margin:10px 0 16px}.pillar p{color:var(--muted);font-size:.95rem;margin:0}.section{display:grid;grid-template-columns:260px 1fr;gap:48px;padding:40px 0;border-top:1px solid var(--line)}.section h2{margin-top:0}.section-label p{color:var(--muted);font-size:.92rem}.practices{margin:0;padding:0;list-style:none}.practices li{margin-bottom:23px;max-width:680px}.practices li:last-child{margin:0}.practices strong{display:block;font-size:1.02rem;margin-bottom:4px}.practices span{color:var(--muted)}.commitment{margin-top:40px;padding:38px 42px;background:var(--ink);color:#fff;border-radius:4px}.commitment .eyebrow{color:#9ed5c5}.commitment h2{font-size:clamp(1.6rem,3vw,2.2rem);max-width:780px;margin:16px 0}.commitment p{color:#d0dedd;max-width:760px}.commitment p:last-child{margin:0}footer{display:flex;justify-content:space-between;gap:16px;padding:30px 0 10px;color:var(--muted);font-size:.8rem}
+@media(max-width:700px){main{padding:40px 22px 20px}header{padding-bottom:32px}.pillars{grid-template-columns:1fr;margin-bottom:32px}.pillar,.pillar+.pillar{padding:22px 0;border-left:0}.pillar+.pillar{border-top:1px solid var(--line)}.section{grid-template-columns:1fr;gap:12px;padding:28px 0}.section-label p{max-width:440px}.commitment{padding:28px 24px}footer{flex-direction:column;gap:4px}}
+@media print{main{padding:0;max-width:none}body{background:white;font-size:10pt}header{padding-bottom:20px}h1{font-size:38pt}.pillars{margin-bottom:20px}.section{padding:20px 0;gap:24px;grid-template-columns:180px 1fr}.commitment{background:#edf2ef;color:var(--ink);break-inside:avoid}.commitment p{color:var(--ink)}.commitment .eyebrow{color:var(--accent)}.practices li{break-inside:avoid}footer{padding-top:16px}}
+.principles{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:0;border-top:1px solid var(--line)}.principles article{padding:28px 0;border-bottom:1px solid var(--line)}.principles article:last-child:nth-child(odd){grid-column:1 / -1}.principles article:last-child:nth-child(odd) p{max-width:800px}.principles h2{font-size:1.4rem;margin:8px 0 12px}.principles p{color:var(--muted);margin:0;max-width:460px}header{padding-bottom:34px}main{max-width:1040px;padding-top:52px}.commitment{margin-top:36px}.commitment h2{margin-top:0}h1{margin-top:0}@media(max-width:700px){.principles{grid-template-columns:1fr}.principles article{padding:24px 0}main{padding-top:36px}}@media print{.principles{column-gap:28px}.principles article{break-inside:avoid;padding:18px 0}header{padding-bottom:18px}}
+.initial{display:inline-block;font-size:1.15rem;line-height:1;margin-right:.45rem;font-weight:700}.number{text-transform:uppercase;letter-spacing:.13em}header .eyebrow{margin-bottom:18px}
 </style>
 </head>
 
 <body>
-
+<main>
 <header>
-  <h1>Alex Mahrou — Leadership Manifesto</h1>
-  <p class="lead">Director of Data Platforms | Strategic Technologist | Culture Steward</p>
+  <div class="eyebrow">The REALIST framework</div>
+  <h1>Leadership</h1>
+  <p class="lead">Plain speech. Visible accountability.<br>Work that stands up.</p>
 </header>
 
-<section id="stakeholder-brief">
-  <h2><span class="icon">🎯</span>Stakeholder Brief</h2>
-  <p>Radical transparency and visible accountability aren't rebellion. They're insurance.</p>
-  <p>You'll always know where the work stands, what's at risk, what decisions have been made, and where I need your signal. I put the work in writing because ambiguity is expensive and undocumented decisions become future disputes.</p>
-  <p><strong>Result:</strong> fewer surprises, faster pivots, stronger outcomes.</p>
+<section class="principles" aria-label="REALIST leadership principles">
+  <article id="results"><div class="number"><span class="initial">R</span> Results</div><h2>Outcomes &gt; narrative.</h2><p>The narrative should tell the truth of the outcome. Speak plainly when evidence contradicts the hypothesis, the strategy, or the expectations of leadership or the client. Recognize success even when it challenges the original plan.</p></article>
+  <article id="expertise"><div class="number"><span class="initial">E</span> Expertise</div><h2>Respect authority. Trust expertise.</h2><p>Bring the evidence. Challenge assumptions. When expertise and authority diverge, get the decision and its rationale on the record. Make clear who decided, on what basis, and with which assumptions. The record matters whether or not everyone agrees.</p></article>
+  <article id="accountability"><div class="number"><span class="initial">A</span> Accountability</div><h2>Govern through mechanisms, not theater.</h2><p>Map how decisions get made. If there's no map, create it. Define owners, risks, decision rights, and escalation paths before they're needed. Document them somewhere people can find and use. An approval buried in an inbox is no operating model.</p></article>
+  <article id="learning"><div class="number"><span class="initial">L</span> Learning</div><h2>Agree on what good looks like.</h2><p>Choose a signal: adoption, revenue, quality, or another meaningful measure. Tie it to what the client or stakeholder values. Agree on the starting point and what progress looks like, even if imperfect. Start now. Refine as you learn. Without measurement, good and bad become competing stories.</p></article>
+  <article id="incentives"><div class="number"><span class="initial">I</span> Incentives</div><h2>Understand the incentives.</h2><p>Look past the latest story. Study outcomes, who benefits, who doesn't, and the patterns over time. Ask what the measure rewards and what the stakeholder actually values. The stated incentive may not be the whole incentive. Treat inferred motives as hypotheses. Exercise discretion about what belongs on the record.</p></article>
+  <article id="stewardship"><div class="number"><span class="initial">S</span> Stewardship</div><h2>Build and steward.</h2><p>Put people in positions to succeed. Give teams the authority and capability to practice these principles autonomously. Fix recurring friction that affects the outcome. Know when to move on. Build repeatable success without depending on heroics.</p></article>
+  <article id="transparency"><div class="number"><span class="initial">T</span> Transparency</div><h2>Sunshine is the best disinfectant.</h2><p>Put decisions, reasoning, ownership, and assumptions in writing. Make them visible and keep them current as the work reveals more. Hidden assumptions and private narratives erode trust. Decisions should stand up to scrutiny.</p></article>
 </section>
 
-<section>
-  <h2><span class="icon">🔥</span>Core Beliefs</h2>
-  <ul>
-    <li><strong>Transparency is non-negotiable:</strong> I put decisions in writing, own mistakes, and insist on daylight. Hidden assumptions and private narratives erode trust, so I design against them.</li>
-    <li><strong>Integrity beats politics:</strong> I respect authority, but I do not confuse authority with expertise. Plain speech, evidence, ownership, and delivery outrank polished narratives.</li>
-    <li><strong>Accountability follows authority:</strong> If someone owns the decision, they own the consequences. If a team is accountable for delivery, they need the mandate, resources, and access required to succeed.</li>
-    <li><strong>Resilience is my default:</strong> I outlast friction to protect what matters. Durable capabilities rarely emerge without resistance.</li>
-  </ul>
+<section class="commitment">
+  <h2>Build what works.<br>Document what matters.<br>Deliver what you own.</h2>
+  <p>Be clear. Be direct. Name the tradeoff. Raise the risk. Follow through.</p>
+  <p>The standard applies to leadership first.</p>
 </section>
-
-<section>
-  <h2><span class="icon">🧠</span>Operating Principles</h2>
-  <ul>
-    <li><strong>Lead with systems thinking:</strong> Zoom out for architecture, incentives, governance, and operating models. Zoom in to unblock and ship.</li>
-    <li><strong>Build before I advocate:</strong> I prefer demonstrated capability over theoretical alignment. Working systems carry more weight than presentations.</li>
-    <li><strong>Build and steward:</strong> I create platforms, feedback loops, and operating models that make expertise scalable and success repeatable.</li>
-    <li><strong>Govern through mechanisms, not theater:</strong> Governance should clarify ownership, risk, and decision rights. If it creates meetings, ambiguity, or delay, it is overhead.</li>
-    <li><strong>Model what I expect:</strong> Document decisions. Invite critique. Celebrate iteration. Own outcomes.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="icon">🤝</span>Collaboration Expectations</h2>
-  <ul>
-    <li><strong>Be clear:</strong> Unsure? Ask. Disagree? Speak up. Mistake? Own it. I'll reciprocate.</li>
-    <li><strong>Be direct:</strong> Candor over comfort. Healthy disagreement is productive. False alignment is not.</li>
-    <li><strong>Be accountable:</strong> Commit clearly. Deliver what you own. Broadcast status before someone has to ask.</li>
-    <li><strong>Be intellectually honest:</strong> Name the tradeoff. Name the risk. Name the decision.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="icon">🌱</span>Growth Edges</h2>
-  <ul>
-    <li><strong>Throttle control:</strong> Slow the pace so others draft, not drown.</li>
-    <li><strong>Mode-flagging:</strong> Explicitly mark exploration versus execution.</li>
-    <li><strong>Scale through others:</strong> Delegate decisions. Document once. Broadcast broadly. Create leaders, not dependencies.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="icon">⚓</span>Closing Principle</h2>
-  <p>I build systems that work, document what matters, and hold the line between useful clarity and performative process.</p>
-</section>
-
-<footer>"I build. I document. I deliver." — Alex Mahrou</footer>
-
+</main>
 </body>
 </html>
-```
