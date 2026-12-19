@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Projected XYZ: Field notes</title>
+    <link>https://projected.xyz/newsletter/</link>
+    <description>Engineering, data platforms and applied AI. What worked, what broke, and what the evidence actually shows.</description>
+    <language>en</language>
+    <atom:link href="https://projected.xyz/newsletter/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>You can’t LiDAR-scan 1955.</title>
+      <link>https://projected.xyz/newsletter/third-avenue-el/</link>
+      <guid>https://projected.xyz/newsletter/third-avenue-el/</guid>
+      <description>The laser can place today’s street. It takes a different kind of evidence to put a vanished railway back on it.</description>
+    </item>
+    <item>
+      <title>Which windows get the shade?</title>
+      <link>https://projected.xyz/newsletter/nordic-office-retrofit/</link>
+      <guid>https://projected.xyz/newsletter/nordic-office-retrofit/</guid>
+      <description>Two budgets, one building model, and a list of windows an engineer can actually price.</description>
+    </item>
+    <item>
+      <title>What can a second camera see?</title>
+      <link>https://projected.xyz/newsletter/traffic-second-view/</link>
+      <guid>https://projected.xyz/newsletter/traffic-second-view/</guid>
+      <description>Replay the same staged traffic interaction from two viewpoints. What changes is the line of sight, not the event.</description>
+    </item>
+  </channel>
+</rss>

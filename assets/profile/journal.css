@@ -1,0 +1,32 @@
+.journal-follow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:14px}
+.journal-follow>a:not(.dispatch-cta){font-weight:700;color:var(--pine)}
+.journal-index h2{font-size:clamp(42px,6vw,84px);letter-spacing:-.06em;line-height:.98;margin:clamp(24px,5vw,60px) 0 28px}
+.journal-index h2 i{color:var(--pine)}
+.journal-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.journal-card{background:#eceee5;border:1px solid var(--line);min-width:0}
+.journal-thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--night)}
+.journal-thumb img{width:100%;height:100%;object-fit:cover}
+.journal-card-copy{padding:clamp(14px,2vw,24px)}
+.journal-card h3{font-size:clamp(24px,3vw,41px);letter-spacing:-.04em;line-height:1.04;margin:.35em 0 .45em}
+.journal-card h3 a{text-decoration:none}
+.journal-card h3 a:hover{text-decoration:underline}
+.journal-card-copy>p:not(.label){color:var(--sub);font-size:15px;line-height:1.55}
+.journal-hero{padding-block:42px 0;border:0}
+.journal-heading{max-width:850px;margin:clamp(30px,6vw,70px) auto clamp(25px,4vw,48px)}
+.journal-heading h1{font-size:clamp(51px,8vw,112px);line-height:.94;letter-spacing:-.067em;margin:.2em 0 .22em}
+.journal-deck{font-size:clamp(20px,2.4vw,29px);line-height:1.24;max-width:670px}
+.journal-byline{margin-top:20px;color:var(--sub);font-size:14px}
+.journal-byline span{margin:0 .35em}
+.journal-plate{max-width:960px;margin:auto}
+.journal-plate img{width:100%;height:auto;border:1px solid var(--line)}
+.journal-plate figcaption{color:var(--sub);font-size:13px;margin-top:9px}
+.journal-body{max-width:690px;padding-block:34px 60px}
+.journal-body>p{margin-bottom:1.2em;line-height:1.65}
+.journal-body h2{font-size:clamp(31px,4vw,46px);letter-spacing:-.04em;margin:1em 0 .35em;line-height:1.05}
+.journal-sources{margin-top:30px;padding:12px 22px;background:#eceee5;border-left:3px solid var(--pine)}
+.journal-sources h2{font-size:26px;margin:.35em 0}
+.journal-sources ul{padding-left:20px;margin:.7em 0 1em}
+.journal-sources li+li{margin-top:.45em}
+.journal-return{padding-top:20px;font-weight:700}
+@media(max-width:730px){.journal-cards{gap:15px}}
+@media(max-width:610px){.journal-cards{grid-template-columns:1fr}.journal-heading h1{font-size:clamp(48px,12vw,73px)}}
