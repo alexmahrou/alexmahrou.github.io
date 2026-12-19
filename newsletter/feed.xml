@@ -2,7 +2,7 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Projected XYZ: Field notes</title>
-    <link>https://projected.xyz/newsletter/</link>
+    <link>https://projected.xyz/</link>
     <description>Engineering, data platforms and applied AI. What worked, what broke, and what the evidence actually shows.</description>
     <language>en</language>
     <atom:link href="https://projected.xyz/newsletter/feed.xml" rel="self" type="application/rss+xml" />
