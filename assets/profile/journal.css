@@ -30,3 +30,5 @@
 .journal-return{padding-top:20px;font-weight:700}
 @media(max-width:730px){.journal-cards{gap:15px}}
 @media(max-width:610px){.journal-cards{grid-template-columns:1fr}.journal-heading h1{font-size:clamp(48px,12vw,73px)}}
+.journal-body .journal-plate{margin:28px auto 36px}
+.journal-body .journal-plate svg{display:block;width:100%;height:auto;border:1px solid var(--line)}
