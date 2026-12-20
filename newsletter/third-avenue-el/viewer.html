@@ -1,156 +1,62 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Orbit a schematic 3D sketch of the Third Avenue El at East 42nd Street."><title>Look up in 3D | Projected.xyz</title><style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#142724;color:#f1eddb}
-*{box-sizing:border-box}body{margin:0}.frame{max-width:1100px;margin:auto;padding:clamp(12px,3vw,30px)}
-header{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin:0 0 10px}
-h1{margin:0;font-size:clamp(20px,4vw,32px);letter-spacing:-.035em}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:#e1bc81;font-weight:700}
-.stage{position:relative;border:1px solid #54675b;border-radius:12px;overflow:hidden;background:#1a332e}
-canvas{display:block;width:100%;height:clamp(250px,49vw,535px);touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}#status{position:absolute;bottom:10px;left:12px;margin:0;background:#182c28ee;padding:5px 8px;border-radius:4px;color:#e9e4cc;font-size:.75rem;pointer-events:none}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}button{font:inherit;font-size:.83rem;min-height:42px;border:1px solid #698175;border-radius:7px;background:#1e3a34;color:#f3ebd7;padding:6px 11px;cursor:pointer}
-button[aria-pressed="true"]{background:#e1bc81;color:#25312a;border-color:#e1bc81}button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:2px solid #f2d191;outline-offset:2px}canvas:focus-visible{outline-offset:-3px}
-p{line-height:1.4;font-size:.82rem;color:#cdd5c6;margin:.65rem 0 0}a{color:#e1bc81}</style></head><body><main class="frame"><header><h1>Look up in 3D</h1><span class="eyebrow">42nd &amp; Third · Interactive sketch</span></header>
-<div class="stage"><canvas tabindex="0" aria-label="Orbitable schematic of the Third Avenue elevated railway" aria-describedby="controls limits">Your browser does not support this interactive sketch.</canvas><p id="status" aria-live="polite">Loading</p></div>
-<nav aria-label="3D view controls"><button data-act="overview">Overview</button><button data-act="low">Low angle</button><button data-act="layer" aria-pressed="true">Elevated line</button><button data-act="play" aria-pressed="false">Run train</button><button data-act="left" aria-label="Rotate left">↶</button><button data-act="right" aria-label="Rotate right">↷</button><button data-act="in" aria-label="Zoom in">+</button><button data-act="out" aria-label="Zoom out">−</button></nav>
-<p id="controls">Drag to look around, or focus the scene and use the arrow keys. Use the + and − buttons to zoom.</p>
-<p id="limits">Layout, dimensions, and train movement are illustrative. This is a separate sketch, not the geometry from the film or a survey. <a href="/newsletter/third-avenue-el/#viewer" target="_top">Back to the story</a></p>
-<noscript><p>JavaScript is needed to move around the sketch.</p></noscript></main><script>(function(){
-"use strict";
-const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d",{alpha:false});
-const bar=document.querySelector("nav"),note=document.querySelector("#status");
-if(!ctx){note.textContent="This browser cannot open the 3D view.";return;}
-const base=[],el=[],train=[];
-const q=(list,pts,c)=>list.push({pts,c});
-const box=(list,x,y,z,w,h,d,c)=>{
- const X=x+w,Y=y+h,Z=z+d;
- q(list,[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],c[0]);
- q(list,[[X,y,z],[x,y,z],[x,Y,z],[X,Y,z]],c[0]);
- q(list,[[X,y,Z],[X,y,z],[X,Y,z],[X,Y,Z]],c[1]);
- q(list,[[x,y,z],[x,y,Z],[x,Y,Z],[x,Y,z]],c[1]);
- q(list,[[x,Y,Z],[X,Y,Z],[X,Y,z],[x,Y,z]],c[2]);
-};
-const asphalt=["#2c3b3b","#273737","#52605b"], grass=["#394d46","#364942","#647a6b"],paving=["#58635a","#43554b","#a2a08a"];
-const masonry=[["#856950","#624f40","#b6926d"],["#7d7867","#5e6153","#b4ad92"],["#a1805f","#796048","#c3a781"],["#6f7771","#4d6059","#a1a89a"]];
-const beam=["#8f6f40","#6f5433","#c9a965"], steel=["#365a52","#294941","#7a9580"],rail=["#5b6564","#535f5c","#c4c8ac"],car=["#9a5039","#783c2e","#d3a071"],glass=["#264b47","#193c38","#688175"];
-box(base,-29,-1.35,-35,58,1,70,grass);
-box(base,-8,-.28,-35,16,.2,70,asphalt);box(base,-29,-.25,-7,58,.17,14,asphalt);
-for(const side of [-1,1]){
- for(const sign of [-1,1])box(base,side<0?-11:8,-.08,sign<0?-35:7,3,.22,28,paving);
- for(const z of [-30,-21,-12,12,21,30])box(base,side*.21,-.07,z,.15,.03,2.5,["#888473","#888473","#bdab76"]);
- for(const z of [-7.8,7.25])for(let i=0;i<8;i++)box(base,-6.9+i*1.8,-.07,z,1.05,.035,.55,["#aaa69a","#aaa69a","#bfb6a0"]);
- for(const z of [-34,-24,-14,11,21,31]){
-  let n=(z+34)%4, x=side<0?-23:11.8,w=side<0?11.2:10.6,h=9+(Math.abs(z+side*2)%9);
-  const col=masonry[n], d=z>29?4.5:7.8;
-  box(base,x,.14,z,w,h,d,col);box(base,x-.12,h+.14,z-.12,w+.24,.34,d+.24,col);
-  for(let yy=1.6;yy<h-1;yy+=2.4){
-   for(let zz=z+.9;zz<z+d-.5;zz+=1.7){
-    const xx=side<0?x+w:x;
-    box(base,xx-.09,yy,zz,.18,1.1,.72,glass);
-   }
-   for(let xx=x+1.2;xx<x+w-1;xx+=2)box(base,xx,yy,z-.075,.78,1.1,.15,glass);
-  }
- }
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Look Up | Third Avenue El – original geometry</title>
+<meta name="description" content="Explore the original reconstructed Third Avenue El geometry, generated from the C++ scene used in the early Look Up production.">
+<style>
+*{box-sizing:border-box}body{font:system-ui, sans-serif;margin:0;background:#101719;color:#f3efe6;font-family:system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:clamp(21px,4vw,34px);margin:0;color:#f2c27c}small{color:#bbc9c8}#stage{position:relative;background:#172428;border:1px solid #3b5156;border-radius:8px;overflow:hidden;margin:12px 0}canvas{width:100%;height:clamp(300px,55vw,610px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#status{position:absolute;left:10px;top:10px;padding:8px 10px;background:#101719eb;border-radius:5px;font-size:12px;pointer-events:none}#status:empty{display:none}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}button{font:inherit;color:#f3efe6;background:#24373b;border:1px solid #536567;border-radius:6px;min-height:40px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{color:#102327;background:#f2c27c;border-color:#f2c27c}button:disabled{opacity:.5}.meta{font-size:13px;color:#b9c8c5;line-height:1.5;margin:12px 0 0}a{color:#f2c27c}#legend{font-size:12px;color:#a3b7b7}.tools{margin-top:8px} @media(max-width:540px){main{padding:8px}header{align-items:start;flex-direction:column;gap:2px}canvas{height:385px}button{font-size:13px;padding:7px 9px}}
+</style></head>
+<body><main><header><h1>Look Up · East 42nd & Third</h1><small>Original procedural reconstruction · local metres</small></header>
+<div id="stage"><canvas id="c" aria-label="Interactive 3D model of the reconstructed elevated railway" tabindex="0"></canvas><div id="status" role="status">Loading original scene…</div></div>
+<div class="controls" aria-label="Camera presets"><button data-view="overview" aria-pressed="true">Overview</button><button data-view="street">Street level</button><button data-view="platform">Platform</button><button data-view="aerial">Track view</button><button id="zoomout" aria-label="Zoom out">−</button><button id="zoomin" aria-label="Zoom in">+</button></div>
+<div class="controls tools"><button id="steel" aria-pressed="true">Steel & station</button><button id="train" aria-pressed="true">Train</button><button id="play" aria-pressed="false">Play train</button><button id="reset">Reset</button><button id="download" disabled>Download steel GLB</button></div>
+<p id="legend">Drag to orbit · scroll or use +/− to zoom · arrow keys rotate. The train is an illustrative loop.</p>
+<p class="meta"><strong>152,056 steel triangles, 6,488 per train car.</strong> Direct export of the original C++ Look Up scene kit (steelwork and train, with simplified browser lighting). Grid is illustrative; modern buildings and archival photographs are not included. The local origin is at East 42nd and Third Avenue; units are metres, with Z-up in the original scene (Y-up in glTF). The historic steel dimensions and column spacing are estimated, not surveyed. Vertical datum and absolute positioning were not independently established. <a href="https://projected.xyz/newsletter/third-avenue-el/">Read the story and source notes.</a></p>
+</main>
+<script>
+'use strict';
+const c=document.getElementById('c'),status=document.getElementById('status');
+const gl=c.getContext('webgl2',{antialias:true,alpha:false});
+if(!gl){status.textContent='This device does not support WebGL 2. Try another browser.';throw Error('WebGL2 unavailable')}
+const vs=`#version 300 es
+in vec3 p;in vec3 n;in vec4 color;uniform mat4 vp;uniform vec3 shift;out vec3 N;out vec3 C;out vec3 W;void main(){W=p+shift;N=n;C=color.rgb;gl_Position=vp*vec4(W,1.);}`;
+const fs=`#version 300 es
+precision highp float;in vec3 N;in vec3 C;in vec3 W;out vec4 frag;uniform bool ground;void main(){vec3 Nn=normalize(N);float k=.48+.52*max(dot(Nn,normalize(vec3(.45,.85,.38))),0.);vec3 col=C*k;if(ground){vec2 g=abs(fract(W.xz/5.+.5)-.5)/max(fwidth(W.xz/5.),vec2(.001));float mark=1.-min(min(g.x,g.y),1.);col=mix(vec3(.17,.22,.22),vec3(.27,.33,.32),mark*.28);}frag=vec4(col,1.);}`;
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const loc=k=>gl.getUniformLocation(prog,k), vp=loc('vp'),shift=loc('shift'),ground=loc('ground');
+const attributes=['p','n','color'].map(x=>gl.getAttribLocation(prog,x));
+async function getModel(name){
+ const r=await fetch(name+'.glb.gz');if(!r.ok)throw Error('Unable to load '+name);const gz=await r.arrayBuffer();const b=new DataView(gz).getUint32(0,true)===0x46546c67?gz:await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const dv=new DataView(b);if(dv.getUint32(0,true)!==0x46546c67)throw Error('Invalid GLB');
+ const jl=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,jl))),bin=28+jl;
+ const vb=j.bufferViews[0],ib=j.bufferViews[1];
+ let vao=gl.createVertexArray();gl.bindVertexArray(vao);let v=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(b,bin+vb.byteOffset,vb.byteLength),gl.STATIC_DRAW);
+ for(let i=0;i<3;i++){gl.enableVertexAttribArray(attributes[i]);gl.vertexAttribPointer(attributes[i],i===2?4:3,i===2?gl.UNSIGNED_BYTE:gl.FLOAT,i===2,28,i===0?0:i===1?12:24)}
+ let index=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(b,bin+ib.byteOffset,ib.byteLength),gl.STATIC_DRAW);return {vao,count:j.accessors[3].count,bytes:b}
 }
-for(let z=-30;z<=30;z+=6){
- for(const x of [-4.5,4.5]){
-  box(el,x-.21,.02,z-.25,.42,6.4,.5,steel);
-  box(el,x-.35,.02,z-.36,.7,.19,.72,beam);
-  box(el,x-.4,5.93,z-.4,.8,.42,.8,beam);
- }
- box(el,-5.1,5.77,z-.23,10.2,.49,.46,steel);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
+function view(e,t){const z=unit(sub(e,t)),x=unit(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]}
+function projection(as){let f=1/Math.tan(Math.PI/7),n=.2,F=800;return[f/as,0,0,0,0,f,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0]}
+function mul(a,b){let o=[];for(let col=0;col<4;col++)for(let row=0;row<4;row++)o.push([0,1,2,3].reduce((s,k)=>s+a[4*k+row]*b[col*4+k],0));return o}
+const presets={overview:{t:[0,6,-37],a:1.03,e:.39,d:115},street:{t:[0,7,-8],a:1.92,e:-.19,d:14},platform:{t:[0,9.3,-38],a:1.2,e:.04,d:10},aerial:{t:[0,5,-65],a:1.05,e:1.28,d:170}};
+let state={...presets.overview},models,animate=false,showSteel=true,showTrain=true,offset=0,last=0;
+function setView(name){state={...presets[name]};document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)))}
+function toggle(id,value){document.getElementById(id).setAttribute('aria-pressed',String(value))}
+function zoom(k){state.d=Math.max(3,Math.min(350,state.d*k))}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));document.getElementById('zoomout').onclick=()=>zoom(1.22);document.getElementById('zoomin').onclick=()=>zoom(.82);
+document.getElementById('reset').onclick=()=>{setView('overview');offset=0;showSteel=true;showTrain=true;animate=false;for(let x of ['steel','train'])toggle(x,true);toggle('play',false)};
+document.getElementById('steel').onclick=()=>toggle('steel',showSteel=!showSteel);
+document.getElementById('train').onclick=()=>toggle('train',showTrain=!showTrain);
+document.getElementById('play').onclick=()=>{toggle('play',animate=!animate);showTrain=true;toggle('train',true)};
+let drag=null;
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};c.onpointermove=e=>{if(!drag)return;state.a-=(e.clientX-drag[0])*.006;state.e=Math.max(-.22,Math.min(1.53,state.e+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};c.onpointerup=c.onpointercancel=()=>drag=null;c.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))};c.onkeydown=e=>{const actions={ArrowLeft:()=>state.a+=.12,ArrowRight:()=>state.a-=.12,ArrowUp:()=>state.e=Math.min(1.53,state.e+.12),ArrowDown:()=>state.e=Math.max(-.22,state.e-.12),'=':()=>zoom(.85),'-':()=>zoom(1.2)};if(actions[e.key]){e.preventDefault();actions[e.key]()}};
+let gvao=gl.createVertexArray();gl.bindVertexArray(gvao);let gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-130,-.035,-230,130,-.035,-230,-130,-.035,90,130,-.035,90]),gl.STATIC_DRAW);gl.enableVertexAttribArray(attributes[0]);gl.vertexAttribPointer(attributes[0],3,gl.FLOAT,false,0,0);gl.disableVertexAttribArray(attributes[1]);gl.vertexAttrib3f(attributes[1],0,1,0);gl.disableVertexAttribArray(attributes[2]);gl.vertexAttrib4f(attributes[2],.2,.2,.2,1);
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.095,.14,.16,1);
+function frame(now){requestAnimationFrame(frame);let dpr=Math.min(2,devicePixelRatio),w=Math.round(c.clientWidth*dpr),h=Math.round(c.clientHeight*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(animate)offset=(offset+(now-last)*.009)%140;last=now;
+ let {t,a,e,d}=state,eye=[t[0]+Math.sin(a)*Math.cos(e)*d,t[1]+Math.sin(e)*d,t[2]+Math.cos(a)*Math.cos(e)*d];eye[1]=Math.max(.7,eye[1]);gl.uniformMatrix4fv(vp,false,new Float32Array(mul(projection(w/h),view(eye,t))));gl.uniform3f(shift,0,0,0);gl.uniform1i(ground,1);gl.bindVertexArray(gvao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.uniform1i(ground,0);
+ if(!models)return;if(showSteel){gl.bindVertexArray(models[0].vao);gl.drawElements(gl.TRIANGLES,models[0].count,gl.UNSIGNED_INT,0)}if(showTrain){gl.bindVertexArray(models[1].vao);for(let j=0;j<5;j++){gl.uniform3f(shift,0,0,-30+14.92*j-offset);gl.drawElements(gl.TRIANGLES,models[1].count,gl.UNSIGNED_INT,0)}}
 }
-for(let z=-34;z<=33;z+=2){
- for(const x of [-4.5,-1.6,1.6,4.5]){
-  box(el,x-.15,6.14,z,.3,.44,2.02,steel);
-  box(el,x-.052,6.77,z,.104,.14,2.02,rail);
- }
- box(el,-5.05,6.56,z,10.1,.19,.26,beam);
-}
-for(const side of [-1,1]){
- const x=side<0?-7.45:5.05;
- box(el,x,6.57,-13,2.4,.38,22,beam);
- box(el,x,9.3,-11,2.3,.22,17,steel);
- for(let z=-10;z<=7;z+=4){box(el,x+.17,6.92,z,.15,2.38,.16,steel);box(el,x+2.02,6.92,z,.15,2.38,.16,steel);}
- for(let i=0;i<13;i++)box(el,x+.35,.14+i*.47,9+i*.43,1.34,.15,.56,beam);
-}
-for(let i=0;i<3;i++){
- let z=i*6.4;
- box(train,1.53,6.91,z,3.0,1.92,5.8,car);
- box(train,1.61,8.81,z+.09,2.84,.29,5.61,rail);
- for(let j=0;j<5;j++){
-  box(train,1.49,7.96,z+.43+j*1.0,.12,.62,.66,glass);
-  box(train,4.47,7.96,z+.43+j*1.0,.12,.62,.66,glass);
- }
- box(train,2.05,7.97,z-.045,1.95,.64,.14,glass);
-}
-let yaw=.60,pitch=.51,distance=61,railOn=true,run=false,zTrain=-11,frame=0,last=0,drag=null;
-const target=[0,4.4,-2],clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-function draw(){
- const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
- const dpr=Math.min(window.devicePixelRatio||1,2);
- const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
- if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
- ctx.setTransform(dpr,0,0,dpr,0,0);
- const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#142c2b");bg.addColorStop(1,"#314036");
- ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
- const dir=[sy*cp,sp,cy*cp],side=[cy,0,-sy],up=[-sy*sp,cp,-cy*sp];
- const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
- const lens=Math.min(w*.86,h*1.17);
- const eye=[target[0]+dir[0]*distance,target[1]+dir[1]*distance,target[2]+dir[2]*distance];
- const faces=[];
- function add(collection,offset){
-  for(const f of collection){
-   if(collection===train&&f.pts.some(p=>p[2]+offset < -34 || p[2]+offset > 35))continue;
-   const [a,b,c]=f.pts;
-   const ab=b.map((v,i)=>v-a[i]),ac=c.map((v,i)=>v-a[i]);
-   const n=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
-   if(dot(n,[eye[0]-a[0],eye[1]-a[1],eye[2]-a[2]-offset])<=0)continue;
-   const proj=[];let depth=0;
-   for(const p of f.pts){
-    const v=[p[0]-target[0],p[1]-target[1],p[2]+offset-target[2]];
-    const z=distance-dot(v,dir);
-    if(z<1)break;
-    proj.push([w*.5+dot(v,side)*lens/z,h*.51-dot(v,up)*lens/z]);depth+=z;
-   }
-   if(proj.length===4)faces.push({p:proj,c:f.c,d:depth/4});
-  }
- }
- add(base,0);if(railOn){add(el,0);add(train,zTrain);}
- faces.sort((a,b)=>b.d-a.d);
- for(const f of faces){ctx.beginPath();ctx.moveTo(...f.p[0]);for(let i=1;i<4;i++)ctx.lineTo(...f.p[i]);ctx.closePath();ctx.fillStyle=f.c;ctx.fill();ctx.lineWidth=.55;ctx.strokeStyle="#19282766";ctx.stroke();}
-}
-function sync(){
- const layer=bar.querySelector('[data-act="layer"]'),play=bar.querySelector('[data-act="play"]');
- layer.setAttribute("aria-pressed",String(railOn));play.setAttribute("aria-pressed",String(run));play.textContent=run?"Pause train":"Run train";play.disabled=!railOn;
- note.textContent=railOn?"Street and elevated line":"Street only";
-}
-function tick(t){
- if(!run){frame=0;last=0;return;}
- if(last)zTrain+=Math.min(45,t-last)*.010;
- if(zTrain>30)zTrain=-48;
- last=t;draw();frame=requestAnimationFrame(tick);
-}
-bar.addEventListener("click",e=>{
- const a=e.target.closest("button")?.dataset.act;if(!a)return;
- if(a==="overview"){yaw=.60;pitch=.51;distance=61;}
- if(a==="low"){yaw=.32;pitch=.038;distance=29;}
- if(a==="layer"){railOn=!railOn;if(!railOn)run=false;}
- if(a==="play"&&railOn){run=!run;if(run&&!frame)frame=requestAnimationFrame(tick);}
- if(a==="left")yaw-=.22;
- if(a==="right")yaw+=.22;
- if(a==="in")distance=clamp(distance*.87,19,98);
- if(a==="out")distance=clamp(distance*1.15,19,98);
- sync();draw();
-});
-canvas.addEventListener("pointerdown",e=>{if(drag||e.button>0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.009;pitch=clamp(pitch+(e.clientY-drag.y)*.007,-.10,1.41);drag.x=e.clientX;drag.y=e.clientY;draw();});
-for(const name of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(name,e=>{if(e.pointerId===drag?.id)drag=null;});
-canvas.addEventListener("keydown",e=>{
- const k=e.key;
- if(k==="ArrowLeft")yaw-=.13;else if(k==="ArrowRight")yaw+=.13;else if(k==="ArrowUp")pitch=clamp(pitch+.10,-.10,1.41);else if(k==="ArrowDown")pitch=clamp(pitch-.10,-.10,1.41);else if(k==="+"||k==="=")distance=clamp(distance*.88,19,98);else if(k==="-")distance=clamp(distance*1.14,19,98);else return;
- e.preventDefault();draw();
-});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&run){run=false;sync();}});
-new ResizeObserver(draw).observe(canvas);sync();draw();
-})();</script></body></html>
+document.getElementById('download').onclick=()=>{if(!models)return;const u=URL.createObjectURL(new Blob([models[0].bytes],{type:'model/gltf-binary'}));let a=document.createElement('a');a.href=u;a.download='Third-Avenue-El-estimated-steel.glb';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+requestAnimationFrame(frame);
+Promise.all([getModel('el-steel'),getModel('el-train')]).then(m=>{models=m;status.textContent='';c.dataset.ready='true';document.getElementById('download').disabled=false}).catch(e=>{status.textContent=e.message;console.error(e)});
+</script></body></html>
