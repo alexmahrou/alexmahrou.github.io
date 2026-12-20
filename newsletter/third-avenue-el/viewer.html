@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Orbit a schematic 3D sketch of the Third Avenue El at East 42nd Street."><title>Look up in 3D | Projected.xyz</title><style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#142724;color:#f1eddb}
+*{box-sizing:border-box}body{margin:0}.frame{max-width:1100px;margin:auto;padding:clamp(12px,3vw,30px)}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+h1{margin:0;font-size:clamp(20px,4vw,32px);letter-spacing:-.035em}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:#e1bc81;font-weight:700}
+.stage{position:relative;border:1px solid #54675b;border-radius:12px;overflow:hidden;background:#1a332e}
+canvas{display:block;width:100%;height:clamp(250px,49vw,535px);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}#status{position:absolute;bottom:10px;left:12px;margin:0;background:#182c28ee;padding:5px 8px;border-radius:4px;color:#e9e4cc;font-size:.75rem;pointer-events:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}button{font:inherit;font-size:.83rem;min-height:42px;border:1px solid #698175;border-radius:7px;background:#1e3a34;color:#f3ebd7;padding:6px 11px;cursor:pointer}
+button[aria-pressed="true"]{background:#e1bc81;color:#25312a;border-color:#e1bc81}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #f2d191;outline-offset:2px}canvas:focus-visible{outline-offset:-3px}
+p{line-height:1.4;font-size:.82rem;color:#cdd5c6;margin:.65rem 0 0}a{color:#e1bc81}</style></head><body><main class="frame"><header><h1>Look up in 3D</h1><span class="eyebrow">42nd &amp; Third · Interactive sketch</span></header>
+<div class="stage"><canvas tabindex="0" aria-label="Orbitable schematic of the Third Avenue elevated railway" aria-describedby="controls limits">Your browser does not support this interactive sketch.</canvas><p id="status" aria-live="polite">Loading</p></div>
+<nav aria-label="3D view controls"><button data-act="overview">Overview</button><button data-act="low">Low angle</button><button data-act="layer" aria-pressed="true">Elevated line</button><button data-act="play" aria-pressed="false">Run train</button><button data-act="left" aria-label="Rotate left">↶</button><button data-act="right" aria-label="Rotate right">↷</button><button data-act="in" aria-label="Zoom in">+</button><button data-act="out" aria-label="Zoom out">−</button></nav>
+<p id="controls">Drag to look around, or focus the scene and use the arrow keys. Use the + and − buttons to zoom.</p>
+<p id="limits">Layout, dimensions, and train movement are illustrative. This is a separate sketch, not the geometry from the film or a survey. <a href="/newsletter/third-avenue-el/#viewer" target="_top">Back to the story</a></p>
+<noscript><p>JavaScript is needed to move around the sketch.</p></noscript></main><script>(function(){
+"use strict";
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+const bar=document.querySelector("nav"),note=document.querySelector("#status");
+if(!ctx){note.textContent="This browser cannot open the 3D view.";return;}
+const base=[],el=[],train=[];
+const q=(list,pts,c)=>list.push({pts,c});
+const box=(list,x,y,z,w,h,d,c)=>{
+ const X=x+w,Y=y+h,Z=z+d;
+ q(list,[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],c[0]);
+ q(list,[[X,y,z],[x,y,z],[x,Y,z],[X,Y,z]],c[0]);
+ q(list,[[X,y,Z],[X,y,z],[X,Y,z],[X,Y,Z]],c[1]);
+ q(list,[[x,y,z],[x,y,Z],[x,Y,Z],[x,Y,z]],c[1]);
+ q(list,[[x,Y,Z],[X,Y,Z],[X,Y,z],[x,Y,z]],c[2]);
+};
+const asphalt=["#2c3b3b","#273737","#52605b"], grass=["#394d46","#364942","#647a6b"],paving=["#58635a","#43554b","#a2a08a"];
+const masonry=[["#856950","#624f40","#b6926d"],["#7d7867","#5e6153","#b4ad92"],["#a1805f","#796048","#c3a781"],["#6f7771","#4d6059","#a1a89a"]];
+const beam=["#8f6f40","#6f5433","#c9a965"], steel=["#365a52","#294941","#7a9580"],rail=["#5b6564","#535f5c","#c4c8ac"],car=["#9a5039","#783c2e","#d3a071"],glass=["#264b47","#193c38","#688175"];
+box(base,-29,-1.35,-35,58,1,70,grass);
+box(base,-8,-.28,-35,16,.2,70,asphalt);box(base,-29,-.25,-7,58,.17,14,asphalt);
+for(const side of [-1,1]){
+ for(const sign of [-1,1])box(base,side<0?-11:8,-.08,sign<0?-35:7,3,.22,28,paving);
+ for(const z of [-30,-21,-12,12,21,30])box(base,side*.21,-.07,z,.15,.03,2.5,["#888473","#888473","#bdab76"]);
+ for(const z of [-7.8,7.25])for(let i=0;i<8;i++)box(base,-6.9+i*1.8,-.07,z,1.05,.035,.55,["#aaa69a","#aaa69a","#bfb6a0"]);
+ for(const z of [-34,-24,-14,11,21,31]){
+  let n=(z+34)%4, x=side<0?-23:11.8,w=side<0?11.2:10.6,h=9+(Math.abs(z+side*2)%9);
+  const col=masonry[n], d=z>29?4.5:7.8;
+  box(base,x,.14,z,w,h,d,col);box(base,x-.12,h+.14,z-.12,w+.24,.34,d+.24,col);
+  for(let yy=1.6;yy<h-1;yy+=2.4){
+   for(let zz=z+.9;zz<z+d-.5;zz+=1.7){
+    const xx=side<0?x+w:x;
+    box(base,xx-.09,yy,zz,.18,1.1,.72,glass);
+   }
+   for(let xx=x+1.2;xx<x+w-1;xx+=2)box(base,xx,yy,z-.075,.78,1.1,.15,glass);
+  }
+ }
+}
+for(let z=-30;z<=30;z+=6){
+ for(const x of [-4.5,4.5]){
+  box(el,x-.21,.02,z-.25,.42,6.4,.5,steel);
+  box(el,x-.35,.02,z-.36,.7,.19,.72,beam);
+  box(el,x-.4,5.93,z-.4,.8,.42,.8,beam);
+ }
+ box(el,-5.1,5.77,z-.23,10.2,.49,.46,steel);
+}
+for(let z=-34;z<=33;z+=2){
+ for(const x of [-4.5,-1.6,1.6,4.5]){
+  box(el,x-.15,6.14,z,.3,.44,2.02,steel);
+  box(el,x-.052,6.77,z,.104,.14,2.02,rail);
+ }
+ box(el,-5.05,6.56,z,10.1,.19,.26,beam);
+}
+for(const side of [-1,1]){
+ const x=side<0?-7.45:5.05;
+ box(el,x,6.57,-13,2.4,.38,22,beam);
+ box(el,x,9.3,-11,2.3,.22,17,steel);
+ for(let z=-10;z<=7;z+=4){box(el,x+.17,6.92,z,.15,2.38,.16,steel);box(el,x+2.02,6.92,z,.15,2.38,.16,steel);}
+ for(let i=0;i<13;i++)box(el,x+.35,.14+i*.47,9+i*.43,1.34,.15,.56,beam);
+}
+for(let i=0;i<3;i++){
+ let z=i*6.4;
+ box(train,1.53,6.91,z,3.0,1.92,5.8,car);
+ box(train,1.61,8.81,z+.09,2.84,.29,5.61,rail);
+ for(let j=0;j<5;j++){
+  box(train,1.49,7.96,z+.43+j*1.0,.12,.62,.66,glass);
+  box(train,4.47,7.96,z+.43+j*1.0,.12,.62,.66,glass);
+ }
+ box(train,2.05,7.97,z-.045,1.95,.64,.14,glass);
+}
+let yaw=.60,pitch=.51,distance=61,railOn=true,run=false,zTrain=-11,frame=0,last=0,drag=null;
+const target=[0,4.4,-2],clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#142c2b");bg.addColorStop(1,"#314036");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ const dir=[sy*cp,sp,cy*cp],side=[cy,0,-sy],up=[-sy*sp,cp,-cy*sp];
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const lens=Math.min(w*.86,h*1.17);
+ const eye=[target[0]+dir[0]*distance,target[1]+dir[1]*distance,target[2]+dir[2]*distance];
+ const faces=[];
+ function add(collection,offset){
+  for(const f of collection){
+   if(collection===train&&f.pts.some(p=>p[2]+offset < -34 || p[2]+offset > 35))continue;
+   const [a,b,c]=f.pts;
+   const ab=b.map((v,i)=>v-a[i]),ac=c.map((v,i)=>v-a[i]);
+   const n=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+   if(dot(n,[eye[0]-a[0],eye[1]-a[1],eye[2]-a[2]-offset])<=0)continue;
+   const proj=[];let depth=0;
+   for(const p of f.pts){
+    const v=[p[0]-target[0],p[1]-target[1],p[2]+offset-target[2]];
+    const z=distance-dot(v,dir);
+    if(z<1)break;
+    proj.push([w*.5+dot(v,side)*lens/z,h*.51-dot(v,up)*lens/z]);depth+=z;
+   }
+   if(proj.length===4)faces.push({p:proj,c:f.c,d:depth/4});
+  }
+ }
+ add(base,0);if(railOn){add(el,0);add(train,zTrain);}
+ faces.sort((a,b)=>b.d-a.d);
+ for(const f of faces){ctx.beginPath();ctx.moveTo(...f.p[0]);for(let i=1;i<4;i++)ctx.lineTo(...f.p[i]);ctx.closePath();ctx.fillStyle=f.c;ctx.fill();ctx.lineWidth=.55;ctx.strokeStyle="#19282766";ctx.stroke();}
+}
+function sync(){
+ const layer=bar.querySelector('[data-act="layer"]'),play=bar.querySelector('[data-act="play"]');
+ layer.setAttribute("aria-pressed",String(railOn));play.setAttribute("aria-pressed",String(run));play.textContent=run?"Pause train":"Run train";play.disabled=!railOn;
+ note.textContent=railOn?"Street and elevated line":"Street only";
+}
+function tick(t){
+ if(!run){frame=0;last=0;return;}
+ if(last)zTrain+=Math.min(45,t-last)*.010;
+ if(zTrain>30)zTrain=-48;
+ last=t;draw();frame=requestAnimationFrame(tick);
+}
+bar.addEventListener("click",e=>{
+ const a=e.target.closest("button")?.dataset.act;if(!a)return;
+ if(a==="overview"){yaw=.60;pitch=.51;distance=61;}
+ if(a==="low"){yaw=.32;pitch=.038;distance=29;}
+ if(a==="layer"){railOn=!railOn;if(!railOn)run=false;}
+ if(a==="play"&&railOn){run=!run;if(run&&!frame)frame=requestAnimationFrame(tick);}
+ if(a==="left")yaw-=.22;
+ if(a==="right")yaw+=.22;
+ if(a==="in")distance=clamp(distance*.87,19,98);
+ if(a==="out")distance=clamp(distance*1.15,19,98);
+ sync();draw();
+});
+canvas.addEventListener("pointerdown",e=>{if(drag||e.button>0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.009;pitch=clamp(pitch+(e.clientY-drag.y)*.007,-.10,1.41);drag.x=e.clientX;drag.y=e.clientY;draw();});
+for(const name of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(name,e=>{if(e.pointerId===drag?.id)drag=null;});
+canvas.addEventListener("keydown",e=>{
+ const k=e.key;
+ if(k==="ArrowLeft")yaw-=.13;else if(k==="ArrowRight")yaw+=.13;else if(k==="ArrowUp")pitch=clamp(pitch+.10,-.10,1.41);else if(k==="ArrowDown")pitch=clamp(pitch-.10,-.10,1.41);else if(k==="+"||k==="=")distance=clamp(distance*.88,19,98);else if(k==="-")distance=clamp(distance*1.14,19,98);else return;
+ e.preventDefault();draw();
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&run){run=false;sync();}});
+new ResizeObserver(draw).observe(canvas);sync();draw();
+})();</script></body></html>
